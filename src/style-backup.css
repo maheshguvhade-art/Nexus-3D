@@ -1,0 +1,284 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #080e19;
+  color: #edf3ff;
+  font-family: Arial, sans-serif;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.topbar {
+  height: 48px;
+  flex-shrink: 0;
+  background: #111b2c;
+  border-bottom: 1px solid #293951;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 13px;
+}
+
+.brand {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.brand span {
+  color: #4a9cff;
+}
+
+.topbar button {
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: #213550;
+  font-size: 11px;
+}
+
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.viewport {
+  flex: 1;
+  min-height: 90px;
+  position: relative;
+  overflow: hidden;
+  background: #101827;
+}
+
+.viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.viewport-label, .graph-info {
+  position: absolute;
+  top: 10px;
+  z-index: 2;
+  pointer-events: none;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #9db1ce;
+}
+
+.viewport-label { left: 12px; }
+.graph-info { right: 12px; }
+
+.formula-panel {
+  flex: 0 1 34%;
+  min-height: 105px;
+  max-height: 42%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 12px;
+  background: #111b2c;
+  border-top: 1px solid #30435e;
+  border-radius: 15px 15px 0 0;
+}
+
+.panel-heading {
+  height: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.panel-heading button {
+  background: #233650;
+  width: 29px;
+  height: 27px;
+  border-radius: 7px;
+}
+
+.formula-panel.collapsed {
+  flex-basis: 43px;
+  min-height: 43px;
+  overflow: hidden;
+}
+
+.expression-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 8px;
+  margin-bottom: 7px;
+  background: #19283d;
+  border: 1px solid #2c405b;
+  border-radius: 9px;
+}
+
+.expression-number {
+  width: 21px;
+  height: 27px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #254c7d;
+  color: #c5e0ff;
+  border-radius: 6px;
+  font-size: 10px;
+}
+
+.visibility {
+  accent-color: #55a0ff;
+  width: 16px;
+  height: 16px;
+  margin-top: 6px;
+}
+
+.expression-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.formula-input {
+  width: 100%;
+  height: 34px;
+  padding: 7px 9px;
+  color: #f1f5ff;
+  background: #0c1626;
+  border: 1px solid #354b68;
+  border-radius: 7px;
+  outline: none;
+  font-size: 13px;
+}
+
+.formula-input:focus {
+  border-color: #54a1ff;
+}
+
+.formula-input.invalid {
+  border-color: #ff647c;
+}
+
+.extend-label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 6px;
+  color: #aebfd8;
+  font-size: 10px;
+}
+
+.extend-check {
+  accent-color: #438fff;
+  width: 14px;
+  height: 14px;
+}
+
+.extend-check:disabled {
+  opacity: 0.4;
+}
+
+.delete-row {
+  width: 25px;
+  height: 27px;
+  border-radius: 6px;
+  background: #3a2937;
+  color: #ff9aa8;
+  flex-shrink: 0;
+}
+
+.animation-panel {
+  flex-shrink: 0;
+  background: #101a2a;
+  border-top: 1px solid #2a3d57;
+  padding: 8px 13px 9px;
+}
+
+.animation-top, .animation-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10px;
+  color: #aebfd8;
+}
+
+.animation-top button {
+  width: 34px;
+  height: 30px;
+  border-radius: 8px;
+  background: #236bce;
+  font-size: 14px;
+}
+
+#timeSlider {
+  width: 100%;
+  height: 20px;
+  margin: 5px 0;
+  accent-color: #4c9cff;
+}
+
+.animation-bottom select {
+  color: white;
+  background: #20334d;
+  border: 0;
+  border-radius: 5px;
+  padding: 4px;
+  font-size: 10px;
+}
+
+footer {
+  height: 22px;
+  flex-shrink: 0;
+  background: #0d1624;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  color: #8398b7;
+  font-size: 9px;
+}
+
+@media (max-width: 380px) {
+  .formula-panel { padding: 8px; }
+  .expression-row { gap: 5px; padding: 6px; }
+  .formula-input { font-size: 12px; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .workspace { flex-direction: row; }
+  .formula-panel {
+    width: 42%;
+    max-height: 100%;
+    flex: 0 1 42%;
+    border-radius: 0;
+  }
+  .animation-panel { width: 42%; }
+}
